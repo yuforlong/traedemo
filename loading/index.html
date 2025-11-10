@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>字符加载动画精选</title>
+    <!--
+      页面目标：
+      - 展示至少20组优雅的字符加载动画（含中文名称）
+      - 响应式网格选择区 + 预览区 + 速度调节 + 一键复制
+      - 模块化JS架构，CSS优雅设计，注重可访问性与移动端体验
+    -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" role="banner">
+      <h1 class="title">字符加载动画精选</h1>
+      <p class="subtitle">极简美学 · 顺滑循环</p>
+    </header>
+
+    <main class="container" role="main">
+      <!-- 控制栏：仅保留速度调节（默认200ms），用于驱动网格小预览 -->
+      <!-- 右侧悬浮交互面板（默认隐藏），点击主控icon展开 -->
+      <div class="fab-controls" role="region" aria-label="悬浮控制面板">
+        <button id="fabToggle" class="fab-btn" type="button" aria-label="展开控制面板" aria-controls="fabPanel" aria-expanded="false">🎛</button>
+        <div id="fabPanel" class="fab-panel" role="dialog" aria-hidden="true" aria-label="控制面板">
+          <div class="fab-section">
+            <h3 class="fab-title">颜色</h3>
+            <button id="ctrlRandBtn" class="btn primary" type="button" aria-label="随机生成配色">随机颜色</button>
+            <p class="help-text">每次点击都会生成全新的协调色板。</p>
+          </div>
+          <div class="fab-section">
+            <h3 class="fab-title">速度</h3>
+            <div id="speedSteps" class="speed-steps" role="radiogroup" aria-label="速度阶梯选择器">
+              <button class="step" data-ms="150" role="radio" aria-checked="false">150ms</button>
+              <button class="step" data-ms="200" role="radio" aria-checked="false">200ms</button>
+              <button class="step" data-ms="300" role="radio" aria-checked="true">300ms</button>
+              <button class="step" data-ms="450" role="radio" aria-checked="false">450ms</button>
+              <button class="step" data-ms="600" role="radio" aria-checked="false">600ms</button>
+              <button class="step" data-ms="900" role="radio" aria-checked="false">900ms</button>
+            </div>
+            <p id="fabSpeedVal" class="help-text" aria-live="polite">当前速度：300ms</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 自定义符号弹窗：点击“自定义符号”卡片后打开编辑 -->
+      <div id="customModal" class="modal hidden" aria-hidden="true" role="dialog" aria-label="编辑自定义符号">
+        <div class="modal-box" role="document">
+          <h3 class="modal-title">编辑自定义符号</h3>
+          <label for="customInputM" class="modal-label">符号序列（空格分隔）：</label>
+          <input id="customInputM" type="text" value="✦ ✧ ✩" aria-label="自定义字符序列" />
+          <p id="customErrorM" class="error-text" aria-live="polite"></p>
+          <p class="help-text">默认示例：✦ ✧ ✩ · 可重置、取消、应用。</p>
+          <div class="modal-actions">
+            <button id="btnResetM" class="btn" type="button">重置默认</button>
+            <button id="btnCancelM" class="btn" type="button">取消</button>
+            <button id="btnApplyM" class="btn primary" type="button">应用</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 动画选择区：响应式网格，展示所有内置动画选项 -->
+      <section class="grid-panel" aria-label="动画选择列表">
+        <h2 class="sr-only">动画选择列表</h2>
+        <div id="spinnerGrid" class="grid" role="list"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-content">
+        <span>© 2025 字符加载动画精选 · 设计与代码</span>
+        <span class="sep">·</span>
+        <span>性能优化：requestAnimationFrame + 轻量DOM更新</span>
+      </div>
+    </footer>
+
+    <!--
+      JS说明（关键节点均有中文注释）：
+      - SpinnerRegistry：统一管理动画集合，便于扩展
+      - GridPreviewTicker：统一驱动卡片小预览；滑块控制节拍
+      - UIController：渲染网格（名称+动态预览+字符序列），点击卡片复制序列
+      - Clipboard：复制工具，仅用于复制字符序列
+    -->
+    <script src="script.js" defer></script>
+  </body>
+</html>
